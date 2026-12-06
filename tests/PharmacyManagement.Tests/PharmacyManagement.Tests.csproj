@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>PharmacyManagement.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The tests compile the application's non-UI source files directly
+      (data access, models, security). That is why those three folders must
+      never use System.Windows.Forms or System.Drawing.
+    -->
+    <Compile Include="../../src/PharmacyManagement/Data/**/*.cs" Link="App/Data/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../src/PharmacyManagement/Models/**/*.cs" Link="App/Models/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../src/PharmacyManagement/Security/**/*.cs" Link="App/Security/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
