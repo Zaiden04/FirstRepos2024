@@ -3,6 +3,13 @@ namespace PharmacyManagement.Models
     /// <summary>One row of the Medicines table.</summary>
     public class Medicine
     {
+        /// <summary>The dosage forms offered in the Medicines form.</summary>
+        public static readonly string[] DosageForms =
+        {
+            "Tablet", "Capsule", "Syrup", "Suspension", "Injection", "Cream", "Gel",
+            "Drops", "Inhaler", "Nasal Spray", "Effervescent", "Lozenge"
+        };
+
         public int MedicineID { get; set; }
         public string MedicineName { get; set; }
         public string GenericName { get; set; }     // optional

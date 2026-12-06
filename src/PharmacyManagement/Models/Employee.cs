@@ -3,6 +3,9 @@ namespace PharmacyManagement.Models
     /// <summary>One row of the Employees table.</summary>
     public class Employee
     {
+        /// <summary>The job titles offered in the Position lists.</summary>
+        public static readonly string[] Positions = { "Manager", "Pharmacist", "Pharmacy Technician", "Cashier" };
+
         public int EmployeeID { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }

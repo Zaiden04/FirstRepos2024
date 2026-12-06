@@ -21,6 +21,13 @@ namespace PharmacyManagement.Models
         /// <summary>Name of the linked employee (filled by the JOIN in UserRepository), or null.</summary>
         public string EmployeeName { get; set; }
 
+        /// <summary>
+        /// False when the linked employee was made inactive (for example because
+        /// he or she left the pharmacy). Such an account cannot log in.
+        /// True when the account has no linked employee.
+        /// </summary>
+        public bool EmployeeIsActive { get; set; } = true;
+
         public bool IsAdmin
         {
             get { return Role == RoleAdmin; }

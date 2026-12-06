@@ -72,6 +72,20 @@ namespace PharmacyManagement.Data
             return new SqlParameter(name, value ?? DBNull.Value);
         }
 
+        /// <summary>
+        /// Builds the pattern for a "contains" search with LIKE, e.g. "pan" -> "%pan%".
+        /// The special LIKE characters (% _ [) typed by the user are escaped so
+        /// they are searched as normal characters.
+        /// </summary>
+        public static string LikePattern(string text)
+        {
+            string cleaned = (text ?? "").Trim()
+                .Replace("[", "[[]")
+                .Replace("%", "[%]")
+                .Replace("_", "[_]");
+            return "%" + cleaned + "%";
+        }
+
         /// <summary>Returns a new connection that is already open. Use it inside a using block.</summary>
         public static SqlConnection Open()
         {
